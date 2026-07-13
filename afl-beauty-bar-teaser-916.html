@@ -122,6 +122,27 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:var(--serif)}
 #s1 .name em{font-style:italic;color:var(--rose)}
 #s1 .sub{font-style:italic;font-size:42px;color:var(--ink-dim);margin-top:22px}
 
+/* Scene 5: breast photo — contain + blurred fill so nothing crops */
+#s5{background:#000}
+#s5 .bg-fill{
+  position:absolute;inset:0;
+  background-image:url('afl-breast.jpg');
+  background-size:cover;
+  background-position:center;
+  filter:blur(40px) brightness(.6) saturate(1.1);
+  transform:scale(1.15);
+  z-index:0;
+}
+#s5 img{
+  position:absolute;inset:0;
+  margin:auto;
+  width:100%;height:auto;
+  max-height:100%;
+  object-fit:contain;
+  z-index:1;
+}
+#s5 .cap{z-index:2}
+
 /* Scene 6: end card */
 #s6 .see{font-size:36px;font-style:italic;color:var(--ink-dim)}
 #s6 .link{
@@ -188,6 +209,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:var(--serif)}
 
   <!-- Scene 5: Breast ~2.6s -->
   <section class="scene photo-scene" id="s5">
+    <div class="bg-fill"></div>
     <img src="afl-breast.jpg" alt="Breast enhancement before and after">
     <div class="cap">
       <p class="tag blur-in">The Results</p>
