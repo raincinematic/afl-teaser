@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFL Beauty Bar Teaser | 9:16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F7F2E9;
+  --panel:#FBF7EF;
+  --gold:#C9A24E;
+  --gold-deep:#A9822F;
+  --rose:#C88A78;
+  --ink:#2B2621;
+  --ink-dim:rgba(43,38,33,.62);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Jost',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden;font-family:var(--serif)}
+#stage{
+  position:absolute;top:50%;left:50%;
+  width:1080px;height:1920px;
+  transform-origin:center center;
+  background:linear-gradient(180deg,var(--panel),var(--ivory) 40%,var(--ivory) 60%,var(--panel));
+  color:var(--ink);
+  overflow:hidden;
+}
+#stage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:30;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.scene{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;
+  padding:0 90px;
+  opacity:0;visibility:hidden;
+  transition:opacity .6s ease;
+  z-index:10;
+}
+.scene.on{opacity:1;visibility:visible}
+.scene.off{opacity:0;visibility:visible}
+
+.blur-in,.rise,.wipe-rule,.tighten{opacity:0}
+.on .blur-in{animation:blurIn .8s ease forwards}
+.on .rise{animation:rise .7s cubic-bezier(.22,1,.36,1) forwards}
+.on .tighten{animation:tighten 1s cubic-bezier(.22,1,.36,1) forwards}
+.on .wipe-rule{animation:wipe .8s ease forwards}
+@keyframes blurIn{from{opacity:0;filter:blur(14px)}to{opacity:1;filter:blur(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes tighten{from{opacity:0;letter-spacing:.5em;filter:blur(6px)}to{opacity:1;letter-spacing:.14em;filter:blur(0)}}
+@keyframes wipe{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+.d1{animation-delay:.05s!important}
+.d2{animation-delay:.25s!important}
+.d3{animation-delay:.45s!important}
+.d4{animation-delay:.65s!important}
+
+.kicker{
+  font-family:var(--sans);font-weight:400;
+  font-size:26px;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--gold-deep);
+}
+.rule{
+  width:150px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform-origin:center;margin:36px auto;
+}
+.bg-vid{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:0;
+  filter:saturate(1.02) contrast(1.02) brightness(1.03);
+}
+.shade{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(247,242,233,.55),rgba(247,242,233,.25) 45%,rgba(247,242,233,.82));
+}
+.scene .fg{position:relative;z-index:2}
+
+/* full-bleed photo scenes */
+.photo-scene{padding:0}
+.photo-scene img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  z-index:0;
+}
+.photo-scene .cap{
+  position:absolute;bottom:0;left:0;right:0;
+  z-index:2;
+  padding:70px 70px 90px;
+  background:linear-gradient(0deg,rgba(43,38,33,.85),transparent);
+  text-align:left;
+}
+.photo-scene .cap .tag{
+  font-family:var(--sans);
+  font-size:26px;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--gold);
+}
+.photo-scene .cap h2{
+  font-size:76px;font-weight:500;font-style:italic;
+  color:var(--ivory);margin-top:10px;line-height:1.05;
+}
+
+/* Scene 1: hero */
+#s1 .name{
+  font-size:130px;font-weight:500;line-height:1.0;
+  letter-spacing:.1em;
+  text-shadow:0 0 60px rgba(201,162,78,.25);
+}
+#s1 .name .afl{
+  display:block;
+  font-family:var(--sans);font-weight:400;
+  text-transform:uppercase;letter-spacing:.3em;
+  font-size:48px;color:var(--gold-deep);
+  margin-bottom:14px;
+}
+#s1 .name em{font-style:italic;color:var(--rose)}
+#s1 .sub{font-style:italic;font-size:42px;color:var(--ink-dim);margin-top:22px}
+
+/* Scene 6: end card */
+#s6 .see{font-size:36px;font-style:italic;color:var(--ink-dim)}
+#s6 .link{
+  font-size:44px;color:var(--gold-deep);letter-spacing:.03em;
+  margin-top:24px;border-bottom:2px solid rgba(201,162,78,.55);
+  padding-bottom:8px;display:inline-block;
+}
+#s6 .rms{margin-top:100px;font-size:54px;font-weight:500;letter-spacing:.05em;color:var(--ink)}
+#s6 .rms em{font-style:italic;color:var(--rose);font-weight:400}
+#s6 .rms-tag{font-style:italic;font-size:32px;color:var(--ink-dim);margin-top:18px}
+#s6 .cta{
+  margin-top:60px;
+  font-family:var(--sans);font-weight:400;
+  font-size:26px;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--panel);background:var(--gold);
+  padding:22px 52px;
+}
+
+#hint{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
+  font-family:var(--sans);
+  font-size:13px;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(43,38,33,.35);z-index:50;cursor:pointer;user-select:none;
+}
+@media (prefers-reduced-motion:reduce){
+  .on .blur-in,.on .rise,.on .tighten,.on .wipe-rule{animation-duration:.01s!important;animation-delay:0s!important}
+}
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- Scene 1: Hero on the office footage ~3s -->
+  <section class="scene" id="s1">
+    <video class="bg-vid" src="https://raincinematic.github.io/afl-beauty-bar-demo/glass-office-cinematic.mp4" autoplay muted loop playsinline></video>
+    <div class="shade"></div>
+    <h1 class="name tighten d1 fg"><span class="afl">AFL</span><em>Beauty Bar</em></h1>
+    <p class="sub blur-in d2 fg">Where Beauty Meets Confidence.</p>
+  </section>
+
+  <!-- Scene 2: Summer Spectacular flyer, original, full bleed ~3s -->
+  <section class="scene photo-scene" id="s2">
+    <img src="afl-sale.jpg" alt="AFL Beauty Bar Summer Spectacular sale">
+  </section>
+
+  <!-- Scene 3: Lips ~2.6s -->
+  <section class="scene photo-scene" id="s3">
+    <img src="afl-lips.jpg" alt="Lip enhancement before and after">
+    <div class="cap">
+      <p class="tag blur-in">The Results</p>
+      <h2 class="rise d1">Lip Enhancement</h2>
+    </div>
+  </section>
+
+  <!-- Scene 4: BBL ~2.6s -->
+  <section class="scene photo-scene" id="s4">
+    <img src="afl-bbl.jpg" alt="Non-invasive BBL before and after">
+    <div class="cap">
+      <p class="tag blur-in">The Results</p>
+      <h2 class="rise d1">Non-Invasive BBL</h2>
+    </div>
+  </section>
+
+  <!-- Scene 5: Breast ~2.6s -->
+  <section class="scene photo-scene" id="s5">
+    <img src="afl-breast.jpg" alt="Breast enhancement before and after">
+    <div class="cap">
+      <p class="tag blur-in">The Results</p>
+      <h2 class="rise d1">Breast Enhancement</h2>
+    </div>
+  </section>
+
+  <!-- Scene 6: End card ~4s -->
+  <section class="scene" id="s6">
+    <p class="see blur-in">Call to book now</p>
+    <p class="link rise d1">786-750-2355</p>
+    <p class="rms tighten d2">Rain Management <em>Solutions</em></p>
+    <p class="rms-tag blur-in d3">Cinematic Brand Experiences. Lasting Impressions.</p>
+    <p class="cta rise d4">Book Now</p>
+  </section>
+
+</div>
+
+<p id="hint">Tap to replay</p>
+
+<script>
+function fit(){
+  const s = Math.min(innerWidth/1080, innerHeight/1920);
+  document.getElementById('stage').style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+const timeline = [
+  {id:'s1', dur:3000},
+  {id:'s2', dur:3000},
+  {id:'s3', dur:2600},
+  {id:'s4', dur:2600},
+  {id:'s5', dur:2600},
+  {id:'s6', dur:4200},
+];
+let timer = null;
+
+function resetAnimations(el){
+  el.querySelectorAll('.blur-in,.rise,.tighten,.wipe-rule').forEach(n=>{
+    n.style.animation = 'none';
+    void n.offsetWidth;
+    n.style.animation = '';
+  });
+}
+
+function play(i=0){
+  clearTimeout(timer);
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on','off'));
+  const {id, dur} = timeline[i];
+  const scene = document.getElementById(id);
+  resetAnimations(scene);
+  scene.classList.add('on');
+  if(id==='s1'){
+    const v = scene.querySelector('video');
+    if(v){ v.currentTime = 0; v.play().catch(()=>{}); }
+  }
+  timer = setTimeout(()=>{
+    scene.classList.remove('on');
+    scene.classList.add('off');
+    const next = (i+1) % timeline.length;
+    setTimeout(()=>play(next), 300);
+  }, dur);
+}
+
+document.getElementById('hint').addEventListener('click', ()=>play(0));
+document.getElementById('stage').addEventListener('click', ()=>play(0));
+play(0);
+</script>
+
+</body>
+</html>
