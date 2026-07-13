@@ -88,6 +88,30 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:var(--serif)}
   width:100%;height:100%;
   object-fit:cover;
   z-index:0;
+  transform:scale(1);
+}
+.on.photo-scene img{animation:kenburns var(--kb-dur,3s) ease-out forwards}
+@keyframes kenburns{
+  from{transform:scale(1.14)}
+  to{transform:scale(1.02)}
+}
+#s2{--kb-dur:3s}
+#s3{--kb-dur:2.6s}
+#s4{--kb-dur:2.6s}
+
+/* sale flyer light shimmer sweep */
+#s2 .shimmer{
+  position:absolute;top:0;left:-60%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  z-index:1;
+  opacity:0;
+}
+.on#s2 .shimmer{animation:shimmer 3s ease-in-out forwards}
+@keyframes shimmer{
+  0%{opacity:0;left:-60%}
+  30%{opacity:1}
+  60%{opacity:0;left:120%}
+  100%{opacity:0;left:120%}
 }
 .photo-scene .cap{
   position:absolute;bottom:0;left:0;right:0;
@@ -132,6 +156,11 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:var(--serif)}
   filter:blur(40px) brightness(.6) saturate(1.1);
   transform:scale(1.15);
   z-index:0;
+}
+.on#s5 .bg-fill{animation:kenburnsBg 2.6s ease-out forwards}
+@keyframes kenburnsBg{
+  from{transform:scale(1.15)}
+  to{transform:scale(1.24)}
 }
 #s5 img{
   position:absolute;inset:0;
@@ -187,6 +216,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:var(--serif)}
   <!-- Scene 2: Summer Spectacular flyer, original, full bleed ~3s -->
   <section class="scene photo-scene" id="s2">
     <img src="afl-sale.jpg" alt="AFL Beauty Bar Summer Spectacular sale">
+    <div class="shimmer"></div>
   </section>
 
   <!-- Scene 3: Lips ~2.6s -->
